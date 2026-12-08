@@ -3,10 +3,316 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Стайлгайд</title>
+    <title>Стайлгайд — Коровкинг</title>
+
+    <link rel="stylesheet" href="../stylesheets/root.css" />
+    <link rel="stylesheet" href="../stylesheets/layout.css" />
+    <link rel="stylesheet" href="../stylesheets/components.css" />
+    <link rel="stylesheet" href="../stylesheets/guide.css" />
+    <link rel="stylesheet" href="../stylesheets/adaptive.css" />
+    <script defer src="../javascript/guide.js"></script>
   </head>
-  <body>
-    <h1>Стайлгайд</h1>
-    <a href="../index.html">назад</a>
+
+  <body class="guide">
+    <header class="header">
+      <div class="container header-row">
+        <a class="logo" href="../index.html">коровкинг</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero" aria-labelledby="title">
+  <h1 class="hidden" id="title">Стайлгайд Коровкинга</h1>
+  <img
+    src="../images/guide/scene.svg"
+    alt=""
+    width="1440"
+    height="650"
+  />
+</section>
+
+<div class="container guide-grid">
+  <aside class="guide-sidebar">
+    <nav class="guide-menu" aria-label="Разделы стайлгайда">
+      <svg class="menu-route" viewBox="0 0 320 400"
+  preserveAspectRatio="none" aria-hidden="true">
+  <path class="route-base" pathLength="1"
+    d="M92 68
+       C126 89 216 110 216 150
+       C216 190 104 210 104 250
+       C104 290 186 312 226 333" />
+
+  <path class="route-progress" pathLength="1"
+    d="M92 68
+       C126 89 216 110 216 150
+       C216 190 104 210 104 250
+       C104 290 186 312 226 333" />
+</svg>
+
+      <ol class="menu-list">
+        <li><a class="menu-link" href="#brand" aria-current="location"> <span>О бренде</span></a></li>
+        <li><a class="menu-link" href="#logo"> <span>Логобук</span></a></li>
+        <li><a class="menu-link" href="#identity"> <span>Айдентика</span></a></li>
+        <li><a class="menu-link" href="#rules"> <span>Правила </span></a></li>
+      </ol>
+    </nav>
+  </aside>
+
+<div class="guide-content">
+  <section class="brand" id="brand">
+    <h2 class="section-title">О бренде</h2>
+    <p class="brand-intro">
+      «Коровкинг» — медиа о работе и учёбе вне дома. Мы рассказываем,
+      как организовать рабочий процесс, сохранять продуктивность,
+      находить комфортные пространства и получать удовольствие от удалённой работы.
+    </p>
+
+    <section class="brand-part">
+      <h3>Ценности</h3>
+      <div class="values">
+        <svg class="values-shapes" viewBox="508 1267 869 440"
+          preserveAspectRatio="none" aria-hidden="true">
+          <path class="shape-freedom"
+            d="M599 1339.29C599 1333.63 603.589 1329.04 609.25 1329.04C614.911 1329.04 619.5 1333.63 619.5 1339.29V1404.5C619.5 1413.34 626.663 1420.5 635.5 1420.5H916C924.837 1420.5 932 1413.34 932 1404.5V1283C932 1274.16 924.837 1267 916 1267H524C515.163 1267 508 1274.16 508 1283V1404.5C508 1413.34 515.163 1420.5 524 1420.5H583C591.837 1420.5 599 1413.34 599 1404.5Z" />
+          <path class="shape-comfort"
+            d="M1026.39 1421C1035.23 1421 1042.39 1428.16 1042.39 1437V1501C1042.39 1509.84 1049.56 1517 1058.39 1517H1360C1368.84 1517 1376 1509.84 1376 1501V1283C1376 1274.16 1368.84 1267 1360 1267H968C959.163 1267 952 1274.16 952 1283V1405C952 1413.84 959.163 1421 968 1421Z" />
+          <path class="shape-curiosity"
+            d="M1361 1582.52C1369.84 1582.52 1377 1575.35 1377 1566.52V1551C1377 1542.16 1369.84 1535 1361 1535H1040.5C1031.66 1535 1024.5 1527.84 1024.5 1519V1454C1024.5 1445.16 1017.34 1438 1008.5 1438H524C515.163 1438 508 1445.16 508 1454V1566.52C508 1575.35 515.163 1582.52 524 1582.52Z" />
+          <rect class="shape-kindness" x="508" y="1600"
+            width="868" height="107" rx="16" />
+        </svg>
+        <div class="value freedom">
+          <h4>Свобода</h4>
+          <p>Возможность самостоятельно выбирать, где и как работать.</p>
+        </div>
+        <div class="value comfort">
+          <h4>Комфорт</h4>
+          <p>Уважение к собственным потребностям и рабочему ритму.</p>
+        </div>
+        <div class="value curiosity">
+          <h4>Любопытство</h4>
+          <p>Открытость новым местам, знаниям и привычкам.</p>
+        </div>
+        <div class="value kindness">
+          <h4>Дружелюбие</h4>
+          <p>Поддержка без осуждения и навязывания правил.</p>
+        </div>
+      </div>
+    </section>
+
+      <section class="brand-part">
+        <h3>Метафора</h3>
+        <p class="brand-accent">Космический абсурд</p>
+        <div class="metaphor-photo" aria-hidden="true"></div>
+        <p class="brand-copy">
+          С высоты спутника город напоминает луг, покрытый пятнами.
+          Каждое пятно — потенциальное место для работы или учёбы.
+          Летающая тарелка и коровки превращают поиск места в маленькое
+          космическое путешествие.
+        </p>
+      </section>
+
+      <section class="brand-part">
+        <h3>Миссия</h3>
+        <h3 class="mission">
+          Мы помогаем людям выстраивать собственный рабочий ритм,
+          преодолевать трудности удалёнки и находить вдохновение
+          за пределами привычного пространства.
+        </h3>
+      </section>
+    </section>
+
+  <section class="logobook" id="logo">
+  <h2 class="section-title">Логобук</h2>
+  <p class="logo-intro">
+    Руководство по использованию логотипа и фирменного знака «Коровкинга».
+    Здесь собраны правила построения, цвета и примеры применения.
+  </p>
+
+  <div class="logo-group">
+    <h3>Основная версия логотипа</h3>
+    <p>Силуэт коровки возникает между пятнами, напоминающими городские кварталы.</p>
+
+    <article class="logo-card">
+      <h4>Горизонтальная компоновка</h4>
+      <div class="logo-pair">
+        <div class="logo-light">
+          <svg class="logo-wide" viewBox="0 0 600 128" role="img"
+            aria-label="Горизонтальный логотип на светлом фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#horizontal" />
+          </svg>
+        </div>
+        <div class="logo-dark">
+          <svg class="logo-wide" viewBox="0 0 600 128" role="img"
+            aria-label="Горизонтальный логотип на тёмном фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#horizontal" />
+          </svg>
+        </div>
+      </div>
+      <h5>Построение и охранное поле</h5>
+      <p>Для сайта, презентаций и широких носителей.</p>
+      <!-- Горизонтальная компоновка -->
+<div class="logo-diagram diagram-horizontal">
+  <img src="../images/guide/guide-logobook-horizontal-diagram.svg"
+    width="1156" height="404"
+    alt="Горизонтальный логотип: знак 128 px, отступ до надписи 24 px,
+      надпись 448 px, охранное поле 32 px." />
+</div>
+      <div class="logo-details">
+        <p><strong>Охранное поле</strong><br>
+          x = H / 4. При высоте знака 128 px поле равно 32 px.
+          Между знаком и надписью — 24 px.
+          Ширина надписи — 448 px, всей компоновки — 600 px.</p>
+        <p><strong>Минимальный размер</strong><br>150 × 32 px.</p>
+      </div>
+    </article>
+
+    <article class="logo-card">
+      <h4>Вертикальная компоновка</h4>
+      <p>Для компактных форматов, обложек, печати и мерча.</p>
+      <div class="logo-pair">
+        <div class="logo-light">
+          <svg class="logo-tall" viewBox="0 0 128 162" role="img"
+            aria-label="Вертикальный логотип на светлом фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#vertical" />
+          </svg>
+        </div>
+        <div class="logo-dark">
+          <svg class="logo-tall" viewBox="0 0 128 162" role="img"
+            aria-label="Вертикальный логотип на тёмном фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#vertical" />
+          </svg>
+        </div>
+      </div>
+      <h5>Построение и охранное поле</h5>
+      <div class="logo-details">
+        <!-- Вертикальная компоновка -->
+<div class="logo-diagram diagram-vertical">
+  <img src="../images/guide/guide-logobook-vertical-diagram.svg"
+    width="592" height="576"
+    alt="Вертикальный логотип: знак 128 px, отступ до надписи 16 px,
+      охранное поле с каждой стороны." />
+</div>
+        <div>
+          <p>Знак — 128 × 128 px. Отступ до надписи — 16 px.
+            Надпись выровнена по центру. Охранное поле — 32 px.</p>
+          <p><strong>Минимальный размер</strong><br>
+            Примерно 96 × 121 px. Охранное поле при этом размере — 24 px.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="logo-card">
+      <h4>Фирменный знак</h4>
+      <p>Самостоятельный графический элемент.</p>
+      <div class="logo-pair">
+        <div class="logo-light">
+          <svg class="logo-mark" viewBox="0 0 128 128" role="img"
+            aria-label="Фирменный знак на светлом фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#mark" />
+          </svg>
+        </div>
+        <div class="logo-dark">
+          <svg class="logo-mark" viewBox="0 0 128 128" role="img"
+            aria-label="Фирменный знак на тёмном фоне">
+            <use href="../images/guide/guide-logobook-logos.svg#mark" />
+          </svg>
+        </div>
+      </div>
+      <h5>Построение и охранное поле</h5>
+      <div class="logo-details">
+        <!-- Фирменный знак -->
+<div class="logo-diagram diagram-mark">
+  <img src="../images/guide/guide-logobook-mark-diagram.svg"
+    width="508" height="520"
+    alt="Фирменный знак шириной 128 px и охранное поле вокруг него." />
+</div>
+        <div>
+          <p>При размере знака 128 × 128 px охранное поле составляет
+            32 px с каждой стороны.</p>
+          <p><strong>Минимальный размер</strong><br>24 × 24 px.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="logo-group">
+    <h3>Цветовые сочетания</h3>
+    <div class="logo-colors" aria-label="Восемь цветовых сочетаний знака">
+      <div class="logo-light">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-dark">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-yellow">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-pink">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-blue">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-cyan">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-green">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+      <div class="logo-lilac">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><use href="../images/guide/guide-logobook-logos.svg#mark" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="logo-group">
+    <h3>Применение основной версии</h3>
+    <div class="logo-example">
+      <svg class="logo-wide" viewBox="0 0 600 128" role="img"
+        aria-label="Логотип Коровкинга в примере шапки сайта">
+        <use href="../images/guide/guide-logobook-logos.svg#horizontal" />
+      </svg>
+      <span>Главная</span>
+      <span>Места</span>
+      <span>Медиа</span>
+      <span>О нас</span>
+    </div>
+  </div>
+
+  <div class="logo-group">
+    <h3>Недопустимое использование</h3>
+    <figure class="logo-error">
+      <div class="logo-warning">
+        <svg class="logo-wide stretch" viewBox="0 0 600 128" aria-hidden="true">
+          <use href="../images/guide/guide-logobook-logos.svg#horizontal" />
+        </svg>
+      </div>
+      <figcaption>Не растягивать логотип.</figcaption>
+    </figure>
+
+    <figure class="logo-error">
+      <div class="logo-warning">
+        <svg class="logo-wide rotate" viewBox="0 0 600 128" aria-hidden="true">
+          <use href="../images/guide/guide-logobook-logos.svg#horizontal" />
+        </svg>
+      </div>
+      <figcaption>Не поворачивать логотип.</figcaption>
+    </figure>
+
+    <figure class="logo-error">
+      <div class="logo-warning">
+        <svg class="logo-wide" viewBox="0 0 576 128" aria-hidden="true">
+          <use href="../images/guide/guide-logobook-logos.svg#tight" />
+        </svg>
+      </div>
+      <figcaption>Не убирать отступ между знаком и надписью.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</div>
+</div>
+    </main>
   </body>
 </html>

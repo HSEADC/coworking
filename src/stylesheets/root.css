@@ -1,0 +1,50 @@
+:root {
+  /* Цвета */
+  --cow-dark: #211810;
+  --cow-cream: #f7f1de;
+  --cow-blue: #0055ff;
+  --cow-pink: #ff86db;
+  --cow-green: #2ed68f;
+  --cow-lilac: #9d8dff;
+  --cow-cyan: #a2e4ea;
+
+  /* Шрифты */
+  --cow-heading: "Wix Madefor Display", Arial, sans-serif;
+  --cow-body: "Wix Madefor Text", Arial, sans-serif;
+
+  /* Сетка и отступы */
+  --cow-width: 1440px;
+  --cow-edge: 64px;
+  --cow-gap: 20px;
+  --cow-space-12: 12px;
+  --cow-space-16: 16px;
+  --cow-space-24: 24px;
+  --cow-space-32: 32px;
+  --cow-space-64: 64px;
+  --cow-space-96: 96px;
+
+  /* Скругления */
+  --cow-radius-8: 8px;
+  --cow-radius-16: 16px;
+  --cow-radius-24: 24px;
+
+  --cow-heading: "Wix Madefor Display", Arial, sans-serif;
+--cow-body: "Wix Madefor Text", Arial, sans-serif;
+
+--cow-display: 88px;
+--cow-display-line: 88px;
+--cow-h1: 64px;
+--cow-h1-line: 68px;
+--cow-h2: 48px;
+--cow-h2-line: 52px;
+--cow-h3: 30px;
+--cow-h3-line: 36px;
+--cow-text: 18px;
+--cow-text-line: 27px;
+--cow-small: 14px;
+--cow-small-line: 20px;
+--cow-label: 16px;
+--cow-label-line: 22px;
+--cow-caption: 12px;
+--cow-caption-line: 18px;
+}

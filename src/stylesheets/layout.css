@@ -1,0 +1,30 @@
+.guide .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--cow-width, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--cow-edge, 64px);
+}
+
+.guide .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--cow-gap, 20px);
+  padding-block: var(--cow-space-64, 64px) var(--cow-space-96, 96px);
+}
+
+.guide .guide-sidebar {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.guide .guide-content {
+  grid-column: span 8;
+  display: grid;
+  gap: var(--cow-space-96, 96px);
+  min-width: 0;
+}
+
+.guide .guide-content > section {
+  scroll-margin-top: var(--cow-space-32, 32px);
+}
