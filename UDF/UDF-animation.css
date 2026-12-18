@@ -1,0 +1,447 @@
+/* Состояния кнопок и полей */
+.A_Button,
+.A_IconButton,
+.A_FilterChip span,
+.A_Checkbox input,
+.A_ThemeSwitch span,
+.A_ThemeSwitch span::before,
+.S_ArticleIntro {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.A_Button:is(:hover, .is-hover) {
+  background-color: #c0b5ff;
+}
+
+.primary:is(:hover, .is-hover),
+.primary.is-loading {
+  background-color: #1743c2;
+}
+
+.secondary:is(:hover, .is-hover) {
+  background-color: #e9dfc9;
+}
+
+.A_Button:is(:active, .is-pressed),
+.A_IconButton:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.A_Button.is-focus {
+  outline: 3px solid #89b7ff;
+  outline-offset: 3px;
+}
+
+.A_Button:is(:disabled, .is-disabled) {
+  background: #d8cdbd;
+  color: #625348;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.A_Button:disabled::before,
+.A_Button:disabled::after {
+  display: none;
+}
+
+.A_FilterChip span,
+.A_Checkbox input::before {
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+
+.A_FilterChip:hover input:not(:checked) + span {
+  background: var(--yellow);
+}
+
+.A_Checkbox:hover input {
+  box-shadow: 0 0 0 3px var(--purple);
+}
+
+.A_ThemeSwitch span,
+.A_ThemeSwitch span::before,
+.S_ArticleIntro {
+  transition-duration: 0.3s;
+}
+
+.S_Footer a:hover {
+  text-decoration: underline;
+}
+
+.hex:hover {
+  background: var(--purple);
+  color: var(--brown);
+}
+
+/* Карточки и переход между слайдами */
+.card {
+  transition: transform 0.25s;
+}
+
+.cover img {
+  transition: transform 0.3s;
+}
+
+.card:is(:hover, :focus-visible) {
+  transform: translateY(-6px);
+}
+
+.card:is(:hover, :focus-visible) .cover img {
+  transform: scale(1.05);
+}
+
+.carousel .card {
+  animation: slide-in 0.4s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.subscribe::before,
+.subscribe::after,
+.coffee span::before {
+  transition:
+    transform 0.28s,
+    opacity 0.2s;
+}
+
+/* Читать статьи */
+.A_Button.read:is(:hover, :focus-visible) {
+  background-color: var(--purple);
+}
+.read::before {
+  transition: clip-path 0.36s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.read span {
+  transition: transform 0.28s ease;
+}
+.read::after {
+  transition:
+    opacity 0.12s,
+    transform 0.2s;
+}
+.read:is(:hover, :focus-visible)::before {
+  clip-path: inset(0);
+}
+.read:is(:hover, :focus-visible) span {
+  transform: translateX(-14px);
+}
+.read:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.17s;
+}
+.coffee:is(:hover, :has(:checked)) span::before {
+  opacity: 1;
+  transform: none;
+}
+.all .arrow {
+  transition: transform 0.35s ease;
+}
+.all:hover .arrow {
+  transform: translateX(4px);
+}
+/* Ось проходит через центр корпуса тарелки. */
+.S_Footer::before {
+  transform-origin: 67.5% 20.5%;
+}
+.S_Footer.compact::before {
+  transform-origin: 72.3% 63.8%;
+}
+.S_Footer:hover::before {
+  animation: rock-ship 2s linear infinite;
+}
+@keyframes rock-ship {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: rotate(3deg);
+    animation-timing-function: ease-in;
+  }
+  75% {
+    transform: rotate(-3deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+.M_IconLabel:hover img {
+  animation: plug-pulse 0.46s ease-out;
+}
+@keyframes plug-pulse {
+  35% {
+    transform: scale(1.14) translateY(-2px);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+}
+
+/* Коровки редакции */
+.herd i {
+  transition: transform 0.32s;
+}
+
+.herd i:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+.herd i:last-child {
+  transition-delay: 0.12s;
+}
+
+.editor:is(:hover, :focus-visible) .herd i {
+  transform: translateY(9px);
+}
+
+.A_Button.subscribe:is(:hover, :focus-visible) {
+  background: #ffe67d;
+}
+.subscribe:is(:hover, :focus-visible)::before,
+.subscribe:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: none;
+}
+.subscribe:is(:hover, :focus-visible)::after {
+  transition-delay: 0.16s;
+}
+
+.find:is(:hover, :focus-visible) {
+  background-image:
+    radial-gradient(ellipse 21px 15px at 96% 12%, #112b80 95%, transparent),
+    radial-gradient(ellipse 25px 14px at 9% 95%, #112b80 95%, transparent),
+    radial-gradient(ellipse 13px 9px at 27% 4%, #112b80 95%, transparent),
+    radial-gradient(ellipse 14px 9px at 59% 100%, #112b80 95%, transparent),
+    radial-gradient(ellipse 9px 13px at 1% 31%, #112b80 95%, transparent),
+    radial-gradient(ellipse 16px 10px at 90% 92%, #112b80 95%, transparent);
+}
+
+.social::after {
+  transition: translate 0.22s;
+}
+
+.A_Button.social:hover {
+  background: #ffabe8;
+}
+.social:hover::after {
+  translate: 2px -2px;
+}
+
+/* Раскрытие таймера */
+.A_Button.timer {
+  transition:
+    width 0.36s cubic-bezier(0.22, 0.75, 0.25, 1),
+    background-color 0.25s;
+}
+
+.timer span {
+  transition: opacity 0.12s;
+}
+
+.A_Button.timer:is(:hover, :focus-visible) {
+  width: 184px;
+  background: var(--yellow);
+}
+.timer:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transition-delay: 0.14s;
+}
+
+.A_IconButton span,
+.bars::before,
+.bars::after {
+  transition: transform 0.2s;
+}
+
+.A_IconButton:is(:hover, :focus-visible) {
+  background: var(--purple);
+  color: var(--brown);
+}
+
+.open:hover span {
+  transform: translate(3px, -3px);
+}
+
+.close:hover span {
+  transform: rotate(90deg);
+}
+
+:is(details[open], .menu-toggle:has(:checked)) .bars {
+  background: transparent;
+}
+
+:is(details[open], .menu-toggle:has(:checked)) .bars::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+:is(details[open], .menu-toggle:has(:checked)) .bars::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Сетка и иконки */
+.stripes:hover i {
+  animation: stretch 0.48s ease-in-out calc(var(--column, 0) * 65ms);
+}
+
+.stripes i:nth-child(2) {
+  --column: 1;
+}
+.stripes i:nth-child(3) {
+  --column: 2;
+}
+.stripes i:nth-child(4) {
+  --column: 3;
+}
+.stripes i:nth-child(5) {
+  --column: 4;
+}
+.stripes i:nth-child(6) {
+  --column: 5;
+}
+.stripes i:nth-child(7) {
+  --column: 6;
+}
+.stripes i:nth-child(8) {
+  --column: 7;
+}
+.stripes i:nth-child(9) {
+  --column: 8;
+}
+.stripes i:nth-child(10) {
+  --column: 9;
+}
+.stripes i:nth-child(11) {
+  --column: 10;
+}
+.stripes i:nth-child(12) {
+  --column: 11;
+}
+
+@keyframes stretch {
+  50% {
+    transform: scaleY(1.38);
+  }
+}
+
+.tile .Q_Icon,
+.card .A_IconButton img {
+  transition: transform 0.24s ease-out;
+}
+
+.tile:hover .Q_Icon {
+  transform: translateY(-5px) rotate(-7deg) scale(1.1);
+}
+
+.card:is(:hover, :focus-visible) .A_IconButton img {
+  transform: translate(2px, -2px);
+}
+
+.mobile-menu[open] nav {
+  animation: reveal 0.2s ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Появление примеров при прокрутке */
+@supports (animation-timeline: view()) {
+  .measure {
+    animation: expand-padding linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+
+  .A_ReadingProgress:not(:hover) span {
+    animation: fill-track linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+.measure:hover {
+  animation: expand-padding 0.85s ease-out;
+}
+
+@keyframes expand-padding {
+  from {
+    padding: 0;
+  }
+}
+
+.A_ReadingProgress:hover span {
+  animation: fill-track 1.6s ease-in-out;
+}
+
+@keyframes fill-track {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--value);
+  }
+}
+
+.A_ReadingProgress:hover:not([data-progress="0"]) .walker {
+  animation: trot 0.32s ease-in-out 5;
+}
+
+.A_ReadingProgress:hover:not([data-progress="0"]) .walker::before,
+.A_ReadingProgress:hover:not([data-progress="0"]) .walker::after {
+  animation: walk 0.32s ease-in-out 5;
+}
+
+.A_ReadingProgress:hover:not([data-progress="0"]) .walker::after {
+  animation-direction: reverse;
+}
+
+@keyframes trot {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes walk {
+  25% {
+    transform: rotate(22deg);
+  }
+  75% {
+    transform: rotate(-22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card:hover,
+  .card:focus-visible,
+  .card:hover .cover img,
+  .card:focus-visible .cover img {
+    transform: none;
+  }
+}
