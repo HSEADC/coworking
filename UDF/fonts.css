@@ -1,0 +1,13 @@
+@font-face {
+  font-family: "Wix Madefor Display";
+  src: url("fonts/WixMadeforDisplay-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/WixMadeforText-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}

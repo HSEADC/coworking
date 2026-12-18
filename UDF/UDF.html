@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1440" />
+    <title>Коровкинг / Система компонентов</title>
+    <link rel="stylesheet" href="./UDF.css" />
+    <link rel="stylesheet" href="./UDF-animation.css" />
+  </head>
+  <body>
+    <main>
+      <header class="intro" id="top">
+        <h1>Коровкинг / Система компонентов</h1>
+        <p>Universal Design Framework</p>
+        <div class="row">
+          <div>
+            <strong>1440 px</strong>
+            <small>Фиксированная ширина</small>
+          </div>
+          <div>
+            <strong>12 колонок</strong>
+            <small>Поля 64 px // межколонник 20 px</small>
+          </div>
+          <div>
+            <strong>80 px</strong>
+            <small>Между разделами</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- Константы -->
+      <section id="tokens">
+        <h2>Константы</h2>
+        <p>Цвет // шрифт // интервалы // радиусы</p>
+        <div class="grid cols-3">
+          <div class="swatch">
+            <i class="brown" aria-hidden="true"></i>
+            <span>
+              Коровья масть
+              <small>color/brown</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#211810</code>
+          </div>
+          <div class="swatch">
+            <i class="cream" aria-hidden="true"></i>
+            <span>
+              Молочный
+              <small>color/cream</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#F5F0E6</code>
+          </div>
+          <div class="swatch">
+            <i class="blue" aria-hidden="true"></i>
+            <span>
+              Василёк
+              <small>color/blue</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#0055FF</code>
+          </div>
+          <div class="swatch">
+            <i class="red" aria-hidden="true"></i>
+            <span>
+              Луговой мак
+              <small>color/red</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#FF5733</code>
+          </div>
+          <div class="swatch">
+            <i class="pink" aria-hidden="true"></i>
+            <span>
+              Розовый клевер
+              <small>color/pink</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#FF80DA</code>
+          </div>
+          <div class="swatch">
+            <i class="purple" aria-hidden="true"></i>
+            <span>
+              Полевая фиалка
+              <small>color/purple</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#A596FF</code>
+          </div>
+          <div class="swatch">
+            <i class="green" aria-hidden="true"></i>
+            <span>
+              Сочная трава
+              <small>color/green</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#29D995</code>
+          </div>
+          <div class="swatch">
+            <i class="yellow" aria-hidden="true"></i>
+            <span>
+              Солнечный лютик
+              <small>color/yellow</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#FFDA45</code>
+          </div>
+          <div class="swatch">
+            <i class="cyan" aria-hidden="true"></i>
+            <span>
+              Утренняя роса
+              <small>color/cyan</small>
+            </span>
+            <code class="hex" title="Выделите код и нажмите ⌘C или Ctrl+C">#A5E4E9</code>
+          </div>
+        </div>
+        <h3 class="subtitle">Типографическая шкала</h3>
+        <p>Wix Madefor Display — заголовки // Wix Madefor Text — текст и интерфейс</p>
+        <div class="scale">
+          <div>
+            <b>Display</b>
+            <span>88 / 88</span>
+            <span class="type-display">Коровкинг</span>
+          </div>
+          <div>
+            <b>H1</b>
+            <span>64 / 68</span>
+            <span class="type-h1">Где работать сегодня?</span>
+          </div>
+          <div>
+            <b>H2</b>
+            <span>48 / 52</span>
+            <span class="type-h2">Популярные места</span>
+          </div>
+          <div>
+            <b>H3</b>
+            <span>30 / 36</span>
+            <span class="type-h3">Почему среди чужих работать проще?</span>
+          </div>
+          <div>
+            <b>Body</b>
+            <span>18 / 27</span>
+            <span class="type-body">Медиа о работе вне дома</span>
+          </div>
+          <div>
+            <b>Label</b>
+            <span>16 / 22</span>
+            <span class="type-label">Найти пятно</span>
+          </div>
+          <div>
+            <b>Small</b>
+            <span>14 / 20</span>
+            <span class="type-small">Фокус и учёба</span>
+          </div>
+          <div>
+            <b>Caption</b>
+            <span>12 / 18</span>
+            <span class="type-caption">10 минут чтения</span>
+          </div>
+        </div>
+        <small>Шаг 4 px // Радиусы 8 / 16 / 24 / 32 px</small>
+      </section>
+
+      <!-- Переменные -->
+      <section id="layout">
+        <h2>Переменные</h2>
+        <p>Адаптивные сетки сайта</p>
+        <div class="grid cols-2">
+          <article class="panel layout">
+            <h3>Компьютер</h3>
+            <p>1440 px // 12 кол.</p>
+            <div class="stage">
+              <div class="stripes stripes-wide" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <small>Поля 64 // межколонник 20</small>
+          </article>
+          <article class="panel layout">
+            <h3>Планшет // горизонт.</h3>
+            <p>1024 px // 8 кол.</p>
+            <div class="stage">
+              <div class="stripes stripes-wide" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <small>Поля 32 // межколонник 16</small>
+          </article>
+          <article class="panel layout">
+            <h3>Планшет // верт.</h3>
+            <p>768 px // 8 кол.</p>
+            <div class="stage">
+              <div class="stripes stripes-tablet" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <small>Поля 32 // межколонник 16</small>
+          </article>
+          <article class="panel layout">
+            <h3>Телефон // горизонт.</h3>
+            <p>844 px // 4 кол.</p>
+            <div class="stage">
+              <div class="stripes stripes-phone-wide" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <small>Поля 16 // межколонник 12</small>
+          </article>
+          <article class="panel layout">
+            <h3>Телефон // верт.</h3>
+            <p>393 px // 4 кол.</p>
+            <div class="stage">
+              <div class="stripes stripes-phone" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <small>Поля 16 // межколонник 12</small>
+          </article>
+          <article class="panel layout">
+            <h3>Сетки</h3>
+            <div class="stage">
+              <p>Документация 1440 // 12 колонок // 64 / 20 px</p>
+              <p>Статья на сайте // 6 колонок // поля 55 // gap 20 px</p>
+              <p>До 1024 px оглавление и текст идут в потоке.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Кварки -->
+      <section id="quarks">
+        <h2>Кварки</h2>
+        <p>Векторы интерфейса и пиктограммы мест</p>
+        <div class="grid cols-6">
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/search.svg" alt="" /></span>
+            <b>Поиск</b>
+            <small>Q_IconSearch</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/close.svg" alt="" /></span>
+            <b>Закрыть</b>
+            <small>Q_IconClose</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/arrow.svg" alt="" /></span>
+            <b>Переход</b>
+            <small>Q_IconArrow</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/menu.svg" alt="" /></span>
+            <b>Меню</b>
+            <small>Q_IconMenu</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/sun.svg" alt="" /></span>
+            <b>Светлая тема</b>
+            <small>Q_IconSun</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon plain"><img src="svg/moon.svg" alt="" /></span>
+            <b>Тёмная тема</b>
+            <small>Q_IconMoon</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon purple"><img src="svg/coffee.svg" alt="" /></span>
+            <b>Кофейня</b>
+            <small>Q_IconCoffee</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon yellow"><img src="svg/coworking.svg" alt="" /></span>
+            <b>Коворкинг</b>
+            <small>Q_IconCoworking</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon cyan"><img src="svg/library.svg" alt="" /></span>
+            <b>Библиотека</b>
+            <small>Q_IconLibrary</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon pink"><img src="svg/anticafe.svg" alt="" /></span>
+            <b>Антикафе</b>
+            <small>Q_IconAnticafe</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon green"><img src="svg/park.svg" alt="" /></span>
+            <b>Парк</b>
+            <small>Q_IconPark</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon purple"><img src="svg/quiet-place.svg" alt="" /></span>
+            <b>Тихое место</b>
+            <small>Q_IconQuietPlace</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon purple"><img src="svg/socket.svg" alt="" /></span>
+            <b>Розетки</b>
+            <small>Q_IconSocket</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon yellow"><img src="svg/wifi.svg" alt="" /></span>
+            <b>Wi-Fi</b>
+            <small>Q_IconWifi</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon cyan"><img src="svg/quiet.svg" alt="" /></span>
+            <b>Тишина</b>
+            <small>Q_IconQuiet</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon pink"><img src="svg/long-stay.svg" alt="" /></span>
+            <b>Долгая посадка</b>
+            <small>Q_IconLongStay</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon green"><img src="svg/call.svg" alt="" /></span>
+            <b>Для звонков</b>
+            <small>Q_IconCall</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon cream"><img src="svg/pet.svg" alt="" /></span>
+            <b>С животными</b>
+            <small>Q_IconPet</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon yellow"><img src="svg/food.svg" alt="" /></span>
+            <b>Еда</b>
+            <small>Q_IconFood</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon purple"><img src="svg/late.svg" alt="" /></span>
+            <b>Допоздна</b>
+            <small>Q_IconLate</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon cyan"><img src="svg/team.svg" alt="" /></span>
+            <b>Для команды</b>
+            <small>Q_IconTeam</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon pink"><img src="svg/favorite.svg" alt="" /></span>
+            <b>Избранное</b>
+            <small>Q_IconFavorite</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon green"><img src="svg/recommended.svg" alt="" /></span>
+            <b>Рекомендация</b>
+            <small>Q_IconRecommended</small>
+          </div>
+          <div class="tile">
+            <span class="Q_Icon cream"><img src="svg/accessible.svg" alt="" /></span>
+            <b>Доступная среда</b>
+            <small>Q_IconAccessible</small>
+          </div>
+        </div>
+        <small>Область иконки 48 × 48 px // Цветная подложка обозначает категорию</small>
+      </section>
+
+      <!-- Атомы -->
+      <section id="atoms">
+        <h2>Атомы</h2>
+        <p>Базовые элементы управления</p>
+        <article class="panel flat">
+          <h3>A_Button / состояния</h3>
+          <p>
+            Type: Primary / Secondary // State: Default, Hover, Pressed, Focus, Disabled, Loading
+          </p>
+          <div class="stage">
+            <table>
+              <thead>
+                <tr>
+                  <th>Состояние</th>
+                  <th>Primary // основное действие</th>
+                  <th>Secondary // дополнительное</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Обычное</td>
+                  <td>
+                    <span class="A_Button primary is-default">Найти пятно</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-default">Найти пятно</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Наведение</td>
+                  <td>
+                    <span class="A_Button primary is-hover">Найти пятно</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-hover">Найти пятно</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Нажатие</td>
+                  <td>
+                    <span class="A_Button primary is-pressed">Найти пятно</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-pressed">Найти пятно</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Фокус</td>
+                  <td>
+                    <span class="A_Button primary is-focus">Найти пятно</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-focus">Найти пятно</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Недоступно</td>
+                  <td>
+                    <span class="A_Button primary is-disabled">Найти пятно</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-disabled">Найти пятно</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Загрузка</td>
+                  <td>
+                    <span class="A_Button primary is-loading">Загрузка…</span>
+                  </td>
+                  <td>
+                    <span class="A_Button secondary is-loading">Загрузка…</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <small>Высота 48 px // отступ 24 px // иконка 24 px // gap 8 px</small>
+        </article>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>A_Button // попробовать</h3>
+            <p>Наведение, нажатие и фокус</p>
+            <div class="stage">
+              <button type="button" class="A_Button primary">Найти пятно</button>
+            </div>
+            <small>Tab — фокус // Пробел — нажатие</small>
+          </article>
+          <article class="panel">
+            <h3>A_Checkbox</h3>
+            <p>Независимый выбор</p>
+            <div class="stage">
+              <div class="stack">
+                <label class="A_Checkbox">
+                  <input type="checkbox" />
+                  Есть розетки
+                </label>
+                <label class="A_Checkbox">
+                  <input type="checkbox" checked />
+                  Есть Wi-Fi
+                </label>
+              </div>
+            </div>
+            <small>Unchecked / Checked</small>
+          </article>
+          <article class="panel">
+            <h3>A_ThemeSwitch</h3>
+            <p>Переключатель темы</p>
+            <div class="stage">
+              <div class="row">
+                <label class="A_ThemeSwitch">
+                  <input type="checkbox" role="switch" aria-label="Тёмная тема" />
+                  <span></span>
+                </label>
+                Светлая тема
+                <label class="A_ThemeSwitch">
+                  <input type="checkbox" role="switch" aria-label="Тёмная тема" checked />
+                  <span></span>
+                </label>
+                Тёмная тема
+              </div>
+            </div>
+            <small>Два начальных состояния</small>
+          </article>
+          <article class="panel">
+            <h3>A_Input</h3>
+            <p>Поиск</p>
+            <div class="stage">
+              <input
+                type="search"
+                class="A_Input search"
+                aria-label="Поиск по названию"
+                placeholder="Поиск по названию"
+              />
+            </div>
+            <small>С иконкой или без неё</small>
+          </article>
+        </div>
+        <div class="grid cols-3">
+          <article class="panel flat">
+            <h3>A_Tag</h3>
+            <p>Тип материала</p>
+            <div class="stage">
+              <span class="A_Tag">Статья</span>
+              <span class="A_Tag yellow">Подборка</span>
+            </div>
+          </article>
+          <article class="panel flat">
+            <h3>A_StatusBadge</h3>
+            <p>Загруженность места</p>
+            <div class="stage">
+              <span class="A_StatusBadge">Свободно</span>
+              <span class="A_StatusBadge busy">Мало мест</span>
+            </div>
+          </article>
+          <article class="panel flat">
+            <h3>A_ReadingProgress</h3>
+            <p>Прогресс статьи</p>
+            <div class="stage">
+              <div class="progress">
+                <div class="A_ReadingProgress" data-progress="0">
+                  <div>
+                    <span><i class="walker"></i></span>
+                  </div>
+                  0%
+                </div>
+                <div class="A_ReadingProgress" data-progress="50">
+                  <div>
+                    <span><i class="walker"></i></span>
+                  </div>
+                  50%
+                </div>
+                <div class="A_ReadingProgress" data-progress="100">
+                  <div>
+                    <span><i class="walker"></i></span>
+                  </div>
+                  100%
+                </div>
+              </div>
+            </div>
+            <small>Центр коровки — на конце заливки</small>
+          </article>
+        </div>
+      </section>
+
+      <!-- Молекулы -->
+      <section id="molecules">
+        <h2>Молекулы</h2>
+        <p>Поиск // форма // метаданные // навигация</p>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>M_SearchBar</h3>
+            <p>Поле, поиск и очистка</p>
+            <div class="stage">
+              <div class="stack">
+                <label>
+                  Пустое поле
+                  <input
+                    type="search"
+                    class="A_Input search"
+                    aria-label="Найти пятно"
+                    placeholder="Найти пятно"
+                  />
+                </label>
+                <label>
+                  Заполнено // доступна очистка
+                  <input
+                    type="search"
+                    class="A_Input search"
+                    aria-label="Найти пятно"
+                    placeholder="Найти пятно"
+                    value="Тихое кафе"
+                  />
+                </label>
+              </div>
+            </div>
+            <small>A_Input + Q_IconSearch + Q_IconClose</small>
+          </article>
+          <article class="panel">
+            <h3>M_FormField</h3>
+            <p>Подпись, поле и подсказка</p>
+            <div class="stage">
+              <div class="stack">
+                <label>
+                  Без ошибки
+                  <input class="A_Input" placeholder="Как тебя зовут?" />
+                </label>
+                <label>
+                  Ошибка валидации
+                  <input class="A_Input" required placeholder="Как тебя зовут?" />
+                  <small class="error">Введите имя</small>
+                </label>
+              </div>
+            </div>
+            <small>A_Label + A_Input + Hint</small>
+          </article>
+          <article class="panel">
+            <h3>M_ArticleMeta</h3>
+            <p>Рубрика и длительность чтения</p>
+            <div class="stage">
+              <strong class="M_ArticleMeta">Фокус и учёба // 10 мин</strong>
+            </div>
+            <small>Рубрика // время чтения</small>
+          </article>
+          <article class="panel">
+            <h3>M_IconLabel</h3>
+            <p>Пиктограмма и подпись</p>
+            <div class="stage">
+              <span class="M_IconLabel">
+                <img src="svg/socket.svg" alt="" />
+                Есть розетки
+              </span>
+            </div>
+            <small>Q_IconSocket + текст</small>
+          </article>
+          <article class="panel tall">
+            <h3>M_NavigationMenu</h3>
+            <p>Desktop // активный пункт выделен</p>
+            <div class="stage">
+              <div class="M_NavigationMenu">
+                <label class="A_FilterChip">
+                  <input type="radio" name="desk" />
+                  <span>Главная</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="desk" checked />
+                  <span>Статьи</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="desk" />
+                  <span>О нас</span>
+                </label>
+              </div>
+            </div>
+            <small>Device=Desktop</small>
+          </article>
+          <article class="panel tall">
+            <h3>M_NavigationMenu</h3>
+            <p>Телефон // нажмите на кнопку меню</p>
+            <div class="stage">
+              <details class="mobile-menu">
+                <summary aria-label="Меню">
+                  <i class="bars"></i>
+                </summary>
+                <nav>
+                  <a href="#hero" class="A_Button">Главная</a>
+                  <a href="#articles" class="A_Button">Статьи</a>
+                  <a href="#timer" class="A_Button">Таймер</a>
+                  <a href="#footer" class="A_Button">О нас</a>
+                </nav>
+              </details>
+            </div>
+            <small>Device=Mobile</small>
+          </article>
+        </div>
+      </section>
+
+      <!-- Обёртки -->
+      <section id="wrappers">
+        <h2>Обёртки</h2>
+        <p>Границы, поля и интервалы</p>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>W_CardContent</h3>
+            <p>Внутреннее поле и расстояния</p>
+            <div class="stage">
+              <div class="measure">
+                <div class="W_CardContent">
+                  <i></i>
+                  <i></i>
+                  gap 12 px // между элементами
+                </div>
+              </div>
+            </div>
+            <small>Padding 16 px // от края до контента</small>
+          </article>
+          <article class="panel">
+            <h3>W_FormContent</h3>
+            <p>Колонка полей</p>
+            <div class="stage">
+              <div class="W_FormContent">
+                <input aria-label="Имя" placeholder="Имя" class="A_Input" />
+                <input aria-label="Почта" placeholder="Почта" class="A_Input" />
+              </div>
+            </div>
+            <small>display: flex // flex-direction: column</small>
+          </article>
+          <article class="panel">
+            <h3>W_PageContainer</h3>
+            <p>Поля страницы сайта</p>
+            <div class="stage">
+              <div class="measure">
+                <div class="W_CardContent">Контент</div>
+              </div>
+            </div>
+            <small>Поля 64 / 32 / 16 px</small>
+          </article>
+          <article class="panel">
+            <h3>W_CardGrid</h3>
+            <p>Правило перестроения 3–2–1</p>
+            <div class="stage">
+              <div class="mini-grid">
+                <div class="stripes">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                3 в ряд
+              </div>
+              <div class="mini-grid">
+                <div class="stripes">
+                  <i></i>
+                  <i></i>
+                </div>
+                2 в ряд
+              </div>
+              <div class="mini-grid">
+                <div class="stripes">
+                  <i></i>
+                </div>
+                1 в ряд
+              </div>
+            </div>
+            <small>display: grid // колонки 3 / 2 / 1</small>
+          </article>
+        </div>
+      </section>
+
+      <!-- Организмы -->
+      <section id="organisms">
+        <h2>Организмы</h2>
+        <p>Карточки // подписка // оглавление // фильтры</p>
+        <div class="grid cols-2">
+          <article class="panel showcard">
+            <h3>O_ArticleCard</h3>
+            <p>Десктоп // 466 × 490 px</p>
+            <div class="stage">
+              <a class="O_ArticleCard card" href="#article">
+                <span class="cover"><img src="svg/laptop.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Статья</span>
+                  <strong>Почему среди чужих работать проще?</strong>
+                  <span>
+                    Как на нас влияют другие люди и где граница между помощью и давлением.
+                  </span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+            </div>
+            <small>Device=Desktop</small>
+          </article>
+          <article class="panel showcard">
+            <h3>O_ArticleCard</h3>
+            <p>Телефон // 361 × 393 px</p>
+            <div class="stage">
+              <a class="O_ArticleCard card compact" href="#article">
+                <span class="cover"><img src="svg/laptop.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Статья</span>
+                  <strong>Почему среди чужих работать проще?</strong>
+                  <span>
+                    Как на нас влияют другие люди и где граница между помощью и давлением.
+                  </span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+            </div>
+            <small>Device=Mobile</small>
+          </article>
+          <article class="panel showcard">
+            <h3>O_PlaceCard</h3>
+            <p>Место // вертикальная</p>
+            <div class="stage">
+              <a class="O_PlaceCard card" href="#places">
+                <span class="cover"><img src="svg/work.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Коворкинг</span>
+                  <strong>Уютный коворкинг</strong>
+                  <span>Рабочее место вне дома.</span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+            </div>
+            <small>Горизонтальный вариант — в коллекциях</small>
+          </article>
+          <article class="panel showcard">
+            <h3>O_CollectionCard</h3>
+            <p>Подборка // вертикальная</p>
+            <div class="stage">
+              <a class="O_CollectionCard card" href="#collections">
+                <span class="cover"><img src="svg/places.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Подборка</span>
+                  <strong>Тихие места для учёбы</strong>
+                  <span>Места для работы и занятий.</span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+            </div>
+            <small>Горизонтальный вариант — в коллекциях</small>
+          </article>
+        </div>
+        <article class="panel forms">
+          <h3>O_SubscriptionForm</h3>
+          <p>Десктоп и телефон</p>
+          <div class="stage">
+            <div class="O_SubscriptionForm">
+              <strong>Узнавай первым о новых статьях</strong>
+              <div class="row">
+                <label>
+                  Имя
+                  <input class="A_Input" placeholder="Как тебя зовут?" required />
+                </label>
+                <label>
+                  Почта
+                  <input class="A_Input" type="email" placeholder="korova@mail.ru" required />
+                  <small class="error">Проверьте адрес</small>
+                </label>
+              </div>
+              <button type="button" class="A_Button yellow subscribe">Хочу на борт</button>
+            </div>
+            <div class="O_SubscriptionForm compact">
+              <strong>На борту редакции</strong>
+              <div class="row">
+                <label>
+                  Имя
+                  <input class="A_Input" placeholder="Как тебя зовут?" required />
+                </label>
+                <label>
+                  Почта
+                  <input class="A_Input" type="email" placeholder="korova@mail.ru" required />
+                  <small class="error">Проверьте адрес</small>
+                </label>
+              </div>
+              <button type="button" class="A_Button yellow subscribe">Хочу на борт</button>
+            </div>
+          </div>
+          <small>Пустая → заполненная → ошибка или подтверждение // Данные не отправляются</small>
+        </article>
+        <article class="panel route">
+          <h3>O_TableOfContents</h3>
+          <p>Маршрут чтения и состояния</p>
+          <div class="stage">
+            <img
+              class="O_TableOfContents"
+              src="svg/contents.svg"
+              width="269"
+              height="628"
+              alt="В этой статье. Первый раздел прочитан, текущий раздел — Одинаковые задачи, разные условия. Впереди четыре раздела."
+            />
+            <div class="guide">
+              <h3>Состояния маршрута</h3>
+              <div>
+                <img src="svg/marker.svg" alt="" />
+                <div>
+                  <b>Прочитанный</b>
+                  <small>Фиолетовый маркер, сплошная линия</small>
+                </div>
+              </div>
+              <div>
+                <img src="svg/marker.svg" alt="" />
+                <div>
+                  <b>Текущий</b>
+                  <small>Синий маркер на конце линии</small>
+                </div>
+              </div>
+              <div>
+                <img src="svg/marker.svg" alt="" />
+                <div>
+                  <b>Непрочитанный</b>
+                  <small>Серый маркер, пунктир</small>
+                </div>
+              </div>
+              <h3>Как работает</h3>
+              <p>
+                В статье маркер показывает текущий раздел. Здесь показан второй раздел из шести.
+              </p>
+            </div>
+          </div>
+          <small>Пример для компьютера</small>
+        </article>
+        <article class="panel wide">
+          <h3>O_FilterPanel</h3>
+          <p>Самостоятельная панель фильтрации</p>
+          <div class="stage">
+            <div class="O_FilterPanel">
+              <input
+                type="search"
+                class="A_Input search"
+                aria-label="Найти пятно"
+                placeholder="Найти пятно"
+              />
+              <div class="C_CategoryFilters">
+                <label class="A_FilterChip">
+                  <input type="radio" name="cat" checked />
+                  <span>Кофейни</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="cat" />
+                  <span>Коворкинги</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="cat" />
+                  <span>Парки</span>
+                </label>
+              </div>
+              <div class="row">
+                <label class="A_Checkbox">
+                  <input type="checkbox" checked />
+                  Есть розетки
+                </label>
+                <label class="A_Checkbox">
+                  <input type="checkbox" />
+                  Тихо
+                </label>
+              </div>
+            </div>
+          </div>
+          <small>Одна категория // несколько удобств</small>
+        </article>
+      </section>
+
+      <!-- Коллекции -->
+      <section id="collections">
+        <h2>Коллекции</h2>
+        <p>Фильтры // группы карточек</p>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>C_CategoryFilters</h3>
+            <p>Группа категорий</p>
+            <div class="stage">
+              <div class="C_CategoryFilters">
+                <label class="A_FilterChip">
+                  <input type="radio" name="cats" checked />
+                  <span>Кофейни</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="cats" />
+                  <span>Коворкинги</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="cats" />
+                  <span>Библиотеки</span>
+                </label>
+              </div>
+            </div>
+            <small>Selected: один пункт</small>
+          </article>
+          <article class="panel">
+            <h3>C_AmenityFilters</h3>
+            <p>Группа независимых условий</p>
+            <div class="stage">
+              <div class="amenities">
+                <label class="A_Checkbox">
+                  <input type="checkbox" checked />
+                  Есть розетки
+                </label>
+                <label class="A_Checkbox">
+                  <input type="checkbox" checked />
+                  Есть Wi-Fi
+                </label>
+                <label class="A_Checkbox">
+                  <input type="checkbox" />
+                  Тихо
+                </label>
+              </div>
+            </div>
+            <small>Checked: несколько пунктов</small>
+          </article>
+        </div>
+        <article class="panel flat pair">
+          <h3>C_ArticleCards</h3>
+          <p>Материалы редакции</p>
+          <div class="stage">
+            <a class="O_ArticleCard card" href="#article">
+              <span class="cover"><img src="svg/laptop.svg" alt="" /></span>
+              <span class="W_CardContent">
+                <span class="A_Tag">Статья</span>
+                <strong>Почему среди чужих работать проще?</strong>
+                <span>Как на нас влияют другие люди и где граница между помощью и давлением.</span>
+              </span>
+              <span class="A_IconButton" aria-hidden="true">
+                <img src="svg/up-right.svg" width="24" height="24" alt="" />
+              </span>
+            </a>
+            <a class="O_ArticleCard card" href="#coffee" id="coffee">
+              <span class="cover"><img src="images/coffee.png" alt="" /></span>
+              <span class="W_CardContent">
+                <span class="A_Tag">Статья</span>
+                <strong>Один кофе — сколько сидеть?</strong>
+                <span>Фокус и учёба // 8 мин</span>
+              </span>
+              <span class="A_IconButton" aria-hidden="true">
+                <img src="svg/up-right.svg" width="24" height="24" alt="" />
+              </span>
+            </a>
+          </div>
+          <small>Расстояние между карточками — от 24 px</small>
+        </article>
+        <div id="places">
+          <article class="panel flat">
+            <h3>C_PlaceCards</h3>
+            <p>Горизонтальные карточки для карты</p>
+            <div class="stage">
+              <a class="O_PlaceCard card horizontal" href="#places">
+                <span class="cover"><img src="svg/work.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Коворкинг</span>
+                  <strong>Уютный коворкинг</strong>
+                  <span>Рабочее место вне дома.</span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+              <a class="O_PlaceCard card horizontal" href="#places">
+                <span class="cover"><img src="svg/cafe.svg" alt="" /></span>
+                <span class="W_CardContent">
+                  <span class="A_Tag">Кофейня</span>
+                  <strong>Четверг</strong>
+                  <span>Кофейня</span>
+                </span>
+                <span class="A_IconButton" aria-hidden="true">
+                  <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                </span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <article class="panel flat">
+          <h3>C_CollectionCards</h3>
+          <p>Горизонтальная карточка подборки</p>
+          <div class="stage">
+            <a class="O_CollectionCard card horizontal" href="#collections">
+              <span class="cover"><img src="svg/places.svg" alt="" /></span>
+              <span class="W_CardContent">
+                <span class="A_Tag">Подборка</span>
+                <strong>Тихие места для учёбы</strong>
+                <span>Места для работы и занятий.</span>
+              </span>
+              <span class="A_IconButton" aria-hidden="true">
+                <img src="svg/up-right.svg" width="24" height="24" alt="" />
+              </span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Суперорганизмы -->
+      <section id="super">
+        <h2>Суперорганизмы</h2>
+        <p>Разделы страницы и мобильные варианты</p>
+        <article class="panel flat">
+          <h3>S_Header / Desktop</h3>
+          <p>Горизонтальная навигация</p>
+          <div class="stage">
+            <div class="S_Header">
+              <strong class="brand">
+                <img src="images/logo.jpg" alt="" />
+                коровкинг
+              </strong>
+              <div class="M_NavigationMenu">
+                <label class="A_FilterChip">
+                  <input type="radio" name="header" />
+                  <span>Главная</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="header" checked />
+                  <span>Статьи</span>
+                </label>
+                <label class="A_FilterChip">
+                  <input type="radio" name="header" />
+                  <span>О нас</span>
+                </label>
+              </div>
+              <div class="timer-slot">
+                <button
+                  type="button"
+                  class="A_Button timer"
+                  aria-label="Таймер фокуса"
+                  aria-disabled="true"
+                >
+                  <img src="svg/clock.svg" alt="" width="24" height="24" />
+                  <span>Таймер фокуса</span>
+                </button>
+              </div>
+              <a href="#footer" class="A_Button editor">
+                <span class="herd" aria-hidden="true">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </span>
+                Редакция Коровкинга
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="panel mobile-head">
+          <h3>Мобильная шапка</h3>
+          <p>S_Header / Mobile</p>
+          <div class="stage">
+            <div class="S_Header compact">
+              <strong class="brand">
+                <img src="images/logo.jpg" alt="" />
+                коровкинг
+              </strong>
+              <details class="mobile-menu">
+                <summary aria-label="Меню">
+                  <i class="bars"></i>
+                </summary>
+                <nav>
+                  <a href="#hero" class="A_Button">Главная</a>
+                  <a href="#articles" class="A_Button">Статьи</a>
+                  <a href="#timer" class="A_Button">Таймер</a>
+                  <a href="#footer" class="A_Button">О нас</a>
+                </nav>
+              </details>
+            </div>
+            <div class="stack">
+              <b>Устройство шапки</b>
+              Логотип и название слева
+              <br />
+              Кнопка меню 48 × 48 px
+              <br />
+              Отступ по краям 16 px
+            </div>
+          </div>
+        </article>
+        <article class="panel scene">
+          <h3>S_Hero / Desktop</h3>
+          <p>Первый экран главной</p>
+          <div class="stage">
+            <div id="hero" class="S_Hero">
+              <strong>Коровкинг</strong>
+              <p>
+                Медиа о продуктивной
+                <br />
+                работе и учёбе вне дома
+              </p>
+              <a href="#articles" class="A_Button read"><span>Читать статьи</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="panel scene">
+          <h3>S_ArticlesSection / Desktop</h3>
+          <p>Карточки статей // переключение стрелками</p>
+          <div class="stage">
+            <div class="S_ArticlesSection" id="articles">
+              <div>
+                <strong>
+                  Почитать
+                  <br />
+                  между делом
+                </strong>
+                <p>
+                  Первая статья от редакции «Коровкинга». Делимся тем, что помогает оставаться в
+                  тонусе и не мешать друг другу.
+                </p>
+                <a href="#collections" class="A_Button all">
+                  Все статьи
+                  <span class="arrow">
+                    <img src="svg/right.svg" width="20" height="20" alt="" />
+                  </span>
+                </a>
+              </div>
+              <div class="carousel">
+                <input type="checkbox" aria-label="Переключить статью" />
+                <span aria-hidden="true">
+                  <img class="back" src="svg/right.svg" width="20" height="20" alt="" />
+                </span>
+                <div>
+                  <a class="O_ArticleCard card" href="#article">
+                    <span class="cover"><img src="svg/laptop.svg" alt="" /></span>
+                    <span class="W_CardContent">
+                      <span class="A_Tag">Статья</span>
+                      <strong>Почему среди чужих работать проще?</strong>
+                      <span>
+                        Как на нас влияют другие люди и где граница между помощью и давлением.
+                      </span>
+                    </span>
+                    <span class="A_IconButton" aria-hidden="true">
+                      <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                    </span>
+                  </a>
+                  <a class="O_ArticleCard card" href="#coffee">
+                    <span class="cover"><img src="images/coffee.png" alt="" /></span>
+                    <span class="W_CardContent">
+                      <span class="A_Tag">Статья</span>
+                      <strong>Один кофе — сколько сидеть?</strong>
+                      <span>Фокус и учёба // 8 мин</span>
+                    </span>
+                    <span class="A_IconButton" aria-hidden="true">
+                      <img src="svg/up-right.svg" width="24" height="24" alt="" />
+                    </span>
+                  </a>
+                </div>
+                <span aria-hidden="true">
+                  <img src="svg/right.svg" width="20" height="20" alt="" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="panel scene">
+          <h3>S_ArticleIntro / Desktop</h3>
+          <p>Вводный блок и обложка</p>
+          <div class="stage">
+            <div class="S_ArticleIntro" id="article">
+              <label class="A_ThemeSwitch">
+                <input type="checkbox" role="switch" aria-label="Тёмная тема" checked />
+                <span></span>
+              </label>
+              <small>Главная / Статьи / Люди и работа</small>
+              <strong>Почему среди чужих работать проще?</strong>
+              <p>
+                Разбираем, как на концентрацию влияет присутствие других, где заканчивается помощь
+                среды и начинается давление.
+              </p>
+              <div class="row">
+                <span class="A_Tag">Фокус и учёба</span>
+                <span class="A_Tag">
+                  <img src="svg/clock.svg" width="17" height="17" alt="" />
+                  10 мин
+                  <i class="level" aria-label="Сложность 2 из 3" role="img"></i>
+                </span>
+                <button
+                  type="button"
+                  class="A_Button secondary copy-text"
+                  popovertarget="article-text"
+                >
+                  Скопировать текст
+                </button>
+              </div>
+              <div id="article-text" class="copy-panel" popover>
+                <p>Выделите текст и нажмите ⌘C или Ctrl+C.</p>
+                <div class="copy-content">
+                  <strong>Почему среди чужих работать проще?</strong>
+                  <p>
+                    Разбираем, как на концентрацию влияет присутствие других, где заканчивается
+                    помощь среды и начинается давление.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="A_Button"
+                  popovertarget="article-text"
+                  popovertargetaction="hide"
+                >
+                  Закрыть
+                </button>
+              </div>
+              <img src="svg/reading.svg" alt="" />
+            </div>
+          </div>
+        </article>
+        <div id="footer">
+          <article class="panel scene">
+            <h3>S_Footer / Desktop</h3>
+            <p>Ссылки и фирменная иллюстрация</p>
+            <div class="stage">
+              <footer class="S_Footer">
+                <div>
+                  <strong class="brand">
+                    <img src="images/logo.jpg" alt="" />
+                    коровкинг
+                  </strong>
+                  <p>Знаем, где найти концентрацию.</p>
+                  <button type="button" class="A_Button pink social">Канал</button>
+                  <button type="button" class="A_Button pink social">TeleType</button>
+                </div>
+                <nav>
+                  <b>Навигация</b>
+                  <a href="#hero">Главная</a>
+                  <a href="#articles">Статьи</a>
+                </nav>
+                <nav>
+                  <b>Проект</b>
+                  <a href="#top">О нас</a>
+                  <a href="#timer">Таймер</a>
+                  <a href="#tokens">Стайлгайд</a>
+                </nav>
+                <small>© 2026 Коровкинг</small>
+              </footer>
+            </div>
+          </article>
+        </div>
+        <article class="panel scene">
+          <h3>S_Footer / Mobile</h3>
+          <p>Вертикальная раскладка // 361 px</p>
+          <div class="stage">
+            <footer class="S_Footer compact">
+              <div>
+                <strong class="brand">
+                  <img src="images/logo.jpg" alt="" />
+                  коровкинг
+                </strong>
+                <p>Знаем, где найти концентрацию.</p>
+                <button type="button" class="A_Button pink social">Канал</button>
+                <button type="button" class="A_Button pink social">TeleType</button>
+              </div>
+              <nav>
+                <b>Навигация</b>
+                <a href="#hero">Главная</a>
+                <a href="#articles">Статьи</a>
+              </nav>
+              <nav>
+                <b>Проект</b>
+                <a href="#top">О нас</a>
+                <a href="#timer">Таймер</a>
+                <a href="#tokens">Стайлгайд</a>
+              </nav>
+              <small>© 2026 Коровкинг</small>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+      <!-- Принцип сборки -->
+      <section id="assembly">
+        <h2>Принцип сборки</h2>
+        <p>От элемента интерфейса к разделу страницы</p>
+        <div class="assembly">
+          <div>
+            01
+            <span>Q_IconArrow</span>
+            <svg width="72" height="32" viewBox="0 0 72 32" aria-hidden="true">
+              <path
+                d="M4 16H68M55 3l13 13-13 13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>A_IconButton</b>
+          </div>
+          <small>Стрелка внутри области нажатия</small>
+        </div>
+        <div class="assembly">
+          <div>
+            02
+            <span>A_IconButton + M_ArticleMeta + W_CardContent</span>
+            <svg width="72" height="32" viewBox="0 0 72 32" aria-hidden="true">
+              <path
+                d="M4 16H68M55 3l13 13-13 13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>O_ArticleCard</b>
+          </div>
+          <small>Действие, метаданные и контент карточки</small>
+        </div>
+        <div class="assembly">
+          <div>
+            03
+            <span>O_ArticleCard × n</span>
+            <svg width="72" height="32" viewBox="0 0 72 32" aria-hidden="true">
+              <path
+                d="M4 16H68M55 3l13 13-13 13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>C_ArticleCards</b>
+          </div>
+          <small>Коллекция однотипных карточек</small>
+        </div>
+        <div class="assembly">
+          <div>
+            04
+            <span>C_ArticleCards + заголовок</span>
+            <svg width="72" height="32" viewBox="0 0 72 32" aria-hidden="true">
+              <path
+                d="M4 16H68M55 3l13 13-13 13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <b>S_ArticlesSection</b>
+          </div>
+          <small>Заголовок и коллекция образуют раздел страницы</small>
+        </div>
+      </section>
+
+      <!-- Анимации и взаимодействия -->
+      <section id="motion">
+        <h2>Анимации и взаимодействия</h2>
+        <p>Триггеры, параметры движения и ограничения для вёрстки</p>
+        <h3>Параметры движения</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Компонент</th>
+              <th>Событие</th>
+              <th>Изменение</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A_Button</td>
+              <td>Hover</td>
+              <td>Цвет фона</td>
+              <td>200 мс</td>
+            </tr>
+            <tr>
+              <td>A_Button</td>
+              <td>Pressed</td>
+              <td>Scale 0.97</td>
+              <td>100 мс</td>
+            </tr>
+            <tr>
+              <td>A_IconButton</td>
+              <td>Hover</td>
+              <td>Смещение на 4 px</td>
+              <td>200 мс</td>
+            </tr>
+            <tr>
+              <td>A_FilterChip</td>
+              <td>Selected</td>
+              <td>Цвет фона и текста</td>
+              <td>150 мс</td>
+            </tr>
+            <tr>
+              <td>A_Checkbox</td>
+              <td>Checked</td>
+              <td>Появление галочки</td>
+              <td>150 мс</td>
+            </tr>
+            <tr>
+              <td>O_ArticleCard</td>
+              <td>Hover</td>
+              <td>Смещение вверх на 6 px</td>
+              <td>250 мс</td>
+            </tr>
+            <tr>
+              <td>Q_ArticleCover</td>
+              <td>Hover</td>
+              <td>Scale 1.05</td>
+              <td>300 мс</td>
+            </tr>
+            <tr>
+              <td>A_ThemeSwitch</td>
+              <td>Change</td>
+              <td>Переключение темы</td>
+              <td>300 мс</td>
+            </tr>
+            <tr>
+              <td>M_NavigationMenu</td>
+              <td>Hover</td>
+              <td>Цвет подложки</td>
+              <td>200 мс</td>
+            </tr>
+            <tr>
+              <td>S_ArticlesSection</td>
+              <td>Click</td>
+              <td>Смена карточки</td>
+              <td>400 мс</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>При prefers-reduced-motion движение отключено.</p>
+      </section>
+      <div class="demos" id="buttons">
+        <header class="intro">
+          <small>КОРОВКИНГ / СИСТЕМА КОМПОНЕНТОВ</small>
+          <h2>Кнопки и взаимодействия</h2>
+          <p>Наведите курсор или перейдите к элементу клавишей Tab</p>
+        </header>
+        <h3>Переходы и действия</h3>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>Читать статьи</h3>
+            <p>A_Button / ReadArticles</p>
+            <div class="stage">
+              <a href="#articles" class="A_Button read"><span>Читать статьи</span></a>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Все статьи</h3>
+            <p>A_Button / AllArticles</p>
+            <div class="stage">
+              <a href="#collections" class="A_Button all">
+                Все статьи
+                <span class="arrow"><img src="svg/right.svg" width="20" height="20" alt="" /></span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <article class="panel high">
+          <h3>Редакция Коровкинга</h3>
+          <p>A_Button / Editorial</p>
+          <div class="stage">
+            <a href="#footer" class="A_Button editor">
+              <span class="herd" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
+              Редакция Коровкинга
+            </a>
+          </div>
+        </article>
+        <article class="panel high">
+          <h3>Подписка</h3>
+          <p>A_Button / Subscribe</p>
+          <div class="stage">
+            <button type="button" class="A_Button yellow subscribe">Хочу на борт</button>
+          </div>
+        </article>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>Поиск</h3>
+            <p>A_Button / Search</p>
+            <div class="stage">
+              <button type="button" class="A_Button primary find">Найти пятно</button>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Переход из карточки</h3>
+            <p>A_IconButton / Open</p>
+            <div class="stage">
+              <button type="button" class="A_IconButton open" aria-label="Открыть">
+                <span><img src="svg/up-right.svg" width="24" height="24" alt="" /></span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <h3>Навигация и управление</h3>
+        <div id="timer">
+          <article class="panel high">
+            <h3>Таймер фокуса</h3>
+            <p>A_IconButton / FocusTimer // Раскрытие при наведении</p>
+            <div class="stage">
+              <button
+                type="button"
+                class="A_Button timer"
+                aria-label="Таймер фокуса"
+                aria-disabled="true"
+              >
+                <img src="svg/clock.svg" alt="" width="24" height="24" />
+                <span>Таймер фокуса</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <article class="panel">
+          <h3>Навигация</h3>
+          <p>A_MenuItem</p>
+          <div class="stage">
+            <div class="M_NavigationMenu">
+              <label class="A_FilterChip">
+                <input type="radio" name="last" />
+                <span>Главная</span>
+              </label>
+              <label class="A_FilterChip">
+                <input type="radio" name="last" checked />
+                <span>Статьи</span>
+              </label>
+              <label class="A_FilterChip">
+                <input type="radio" name="last" />
+                <span>О нас</span>
+              </label>
+            </div>
+          </div>
+        </article>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>Переключение карточек</h3>
+            <p>A_IconButton / Previous // Next</p>
+            <div class="stage">
+              <button type="button" class="A_IconButton prev" aria-label="Назад">
+                <span><img class="back" src="svg/right.svg" width="20" height="20" alt="" /></span>
+              </button>
+              <button type="button" class="A_IconButton next" aria-label="Вперёд">
+                <span><img src="svg/right.svg" width="20" height="20" alt="" /></span>
+              </button>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Смена темы</h3>
+            <p>A_ThemeSwitch</p>
+            <div class="stage">
+              <label class="A_ThemeSwitch">
+                <input type="checkbox" role="switch" aria-label="Тёмная тема" checked />
+                <span></span>
+              </label>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Мобильное меню</h3>
+            <p>A_IconButton / Menu</p>
+            <div class="stage">
+              <details class="mobile-menu">
+                <summary aria-label="Меню">
+                  <i class="bars"></i>
+                </summary>
+                <nav>
+                  <a href="#hero" class="A_Button">Главная</a>
+                  <a href="#articles" class="A_Button">Статьи</a>
+                  <a href="#timer" class="A_Button">Таймер</a>
+                  <a href="#footer" class="A_Button">О нас</a>
+                </nav>
+              </details>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Закрытие</h3>
+            <p>A_IconButton / Close</p>
+            <div class="stage">
+              <button type="button" class="A_IconButton close" aria-label="Закрыть">
+                <span>×</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <h3>Фильтры и ссылки</h3>
+        <div class="grid cols-2">
+          <article class="panel">
+            <h3>Фильтр по категории</h3>
+            <p>A_FilterChip</p>
+            <div class="stage">
+              <label class="A_FilterChip coffee">
+                <input type="checkbox" />
+                <span>Кофейня</span>
+              </label>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Фильтр по удобствам</h3>
+            <p>A_Checkbox</p>
+            <div class="stage">
+              <label class="A_Checkbox">
+                <input type="checkbox" />
+                Есть розетки
+              </label>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Ссылки из футера</h3>
+            <p>A_Button / Social</p>
+            <div class="stage">
+              <button type="button" class="A_Button pink social">Канал</button>
+              <button type="button" class="A_Button pink social">TeleType</button>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Копирование ссылки</h3>
+            <p>A_Button / CopyLink</p>
+            <div class="stage">
+              <button type="button" class="A_Button copy secondary" popovertarget="article-link">
+                <img src="svg/link.svg" width="20" height="20" alt="" />
+                <span>Скопировать ссылку</span>
+              </button>
+              <div id="article-link" class="copy-panel" popover>
+                <p>Откройте контекстное меню ссылки и выберите «Скопировать адрес ссылки».</p>
+                <a href="#article">Почему среди чужих работать проще?</a>
+                <button
+                  type="button"
+                  class="A_Button"
+                  popovertarget="article-link"
+                  popovertargetaction="hide"
+                >
+                  Закрыть
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
