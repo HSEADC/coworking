@@ -55,7 +55,7 @@
     background-color 0.15s;
 }
 
-.A_FilterChip:hover input:not(:checked) + span {
+.A_FilterChip:not(.category-colored):hover input:not(:checked) + span {
   background: var(--yellow);
 }
 
@@ -192,23 +192,6 @@
   70% {
     transform: scale(0.97);
   }
-}
-
-/* Коровки редакции */
-.herd i {
-  transition: transform 0.32s;
-}
-
-.herd i:nth-child(2) {
-  transition-delay: 0.06s;
-}
-
-.herd i:last-child {
-  transition-delay: 0.12s;
-}
-
-.editor:is(:hover, :focus-visible) .herd i {
-  transform: translateY(9px);
 }
 
 .A_Button.subscribe:is(:hover, :focus-visible) {
@@ -444,4 +427,66 @@
   .card:focus-visible .cover img {
     transform: none;
   }
+}
+
+/* Одна стрелка для карточек и примера «Переход из карточки». */
+.card .A_IconButton:has(> .card-arrow-spin),
+.A_IconButton.open:has(.card-arrow-spin) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.card .card-arrow-spin,
+.A_IconButton.open .card-arrow-spin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.A_IconButton.open:has(.card-arrow-spin) span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.card-arrow-spin__glyph {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: rotate(40.74deg);
+  transition: transform 200ms ease-out;
+}
+.card:is(:hover, :focus-visible) .card-arrow-spin__glyph,
+.A_IconButton.open:is(:hover, :focus-visible) .card-arrow-spin__glyph,
+.about-udf-card:hover .card-arrow-spin__glyph {
+  transform: rotate(0deg);
+}
+.about-udf-card {
+  transition: transform 200ms ease-out;
+}
+.about-udf-card-arrow {
+  display: block;
+  height: auto;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-udf-card:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-arrow-spin__glyph,
+  .about-udf-card {
+    transition: none;
+  }
+}
+
+/* Стрелки делают один оборот при раскрытии таймера. */
+.timer-clock-hands {
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timer:is(:hover, :focus-visible) .timer-clock-hands {
+    animation: udf-clock-spin .8s ease-in-out;
+  }
+}
+@keyframes udf-clock-spin {
+  to { transform: rotate(1turn); }
 }
