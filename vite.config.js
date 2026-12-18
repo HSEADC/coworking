@@ -22,7 +22,7 @@ const pages = {
   articles: { file: "pages/articles.html", chunks: common },
   places: { file: "pages/places.html", chunks: common },
   about: { file: "pages/about.html", chunks: common },
-  styleGuide: { file: "pages/styleGuide.html", chunks: common },
+  styleGuide: { file: "pages/styleGuide.html", chunks: [] },
 
   odinKofe: {
     file: "pages/articles/odin-kofe-skolko-pastis.html",
